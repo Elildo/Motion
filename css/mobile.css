@@ -1,0 +1,133 @@
+/* Mobile-First Ergonomics (360px - 430px Portrait Smartphones, 6.5" to 7" Android/iOS) */
+
+@media (max-width: 959px) {
+  .mvs-topbar {
+    height: calc(46px + env(safe-area-inset-top, 0px));
+    min-height: calc(46px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 8px 0;
+  }
+
+  .mvs-icon-btn {
+    min-width: 42px;
+    min-height: 42px;
+  }
+
+  .mvs-top-primary-btn {
+    height: 36px;
+    padding: 0 11px;
+  }
+
+  .mvs-nav-btn {
+    min-width: 38px;
+    height: 38px;
+  }
+
+  .mvs-sub-btn {
+    min-height: 34px;
+    padding: 0 10px;
+  }
+
+  .mvs-tool-btn {
+    min-width: 40px;
+    height: 38px;
+  }
+
+  .mvs-layers-fab {
+    width: 48px;
+    height: 48px;
+  }
+
+  .mvs-tbtn {
+    min-width: 36px;
+    height: 36px;
+  }
+
+  .mvs-tbtn-kf {
+    min-width: 38px;
+  }
+
+  .mvs-tbtn-play {
+    min-width: 42px;
+  }
+
+  .mvs-mode-btn {
+    min-height: 34px;
+  }
+
+  .mvs-dock-tab {
+    min-height: 36px;
+    padding: 0 10px;
+  }
+
+  .mvs-tl-resize-handle {
+    height: 24px;
+    min-height: 24px;
+  }
+
+  .mvs-timeline-dock {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .mvs-btn,
+  .mvs-input,
+  .mvs-select {
+    min-height: 40px;
+  }
+
+  .kf-nav-btn,
+  .kf-toggle-btn {
+    min-width: 36px;
+    height: 36px;
+  }
+
+  .layer-row {
+    min-height: 50px;
+  }
+
+  .layer-mini-btn {
+    min-width: 36px;
+    height: 36px;
+  }
+
+  .mvs-context-bar {
+    bottom: 62px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mvs-transport {
+    padding: 4px 6px;
+    gap: 4px;
+  }
+
+  .mvs-tbtn {
+    min-width: 32px;
+    height: 34px;
+  }
+
+  .mvs-project-title {
+    font-size: 13px;
+    max-width: 130px;
+  }
+
+  .mvs-top-primary-btn {
+    padding: 0 9px;
+    font-size: 11px;
+  }
+
+  .mvs-stage-meta {
+    font-size: 10px;
+    padding: 0 8px;
+  }
+
+  .mvs-ctx-btn {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .tl-corner,
+  .tl-labels-col {
+    width: 144px;
+    min-width: 144px;
+  }
+}

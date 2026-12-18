@@ -1,0 +1,6 @@
+{
+  "name": "Motion Vector Studio",
+  "description": "Editor profissional mobile-first de animação vetorial SVG por keyframes, curvas Bézier, gradientes animados, traçados e exportação determinística a 60 FPS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
