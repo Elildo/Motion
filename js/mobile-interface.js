@@ -578,6 +578,33 @@ export class MobileInterface {
     });
     document.getElementById('btn-export')?.addEventListener('click', () => this.openExportModal());
 
+    const themeBtn = document.getElementById('btn-theme-toggle');
+    const syncThemeBtn = () => {
+      if (!themeBtn) return;
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const label = isDark ? 'Mudar para modo claro' : 'Mudar para modo escuro';
+      themeBtn.setAttribute('title', label);
+      themeBtn.setAttribute('aria-label', label);
+    };
+    syncThemeBtn();
+    themeBtn?.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      root.classList.toggle('dark', next === 'dark');
+      try {
+        localStorage.setItem('mvs-theme', next);
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+      syncThemeBtn();
+      this.timeline._lastRulerSig = '';
+      this.timeline.render();
+      this.renderer._lastBgSig = '';
+      this.renderer.renderFrame(this.pm.currentFrame, !this.preview.playing);
+      this.showToast(next === 'dark' ? 'Modo escuro ativado' : 'Modo claro ativado');
+    });
+
     // Left Project & Studio Drawer triggers
     this.btnProjectMenu?.addEventListener('click', () => {
       if (this._isDesktop()) {
@@ -3625,11 +3652,11 @@ export class MobileInterface {
   _buildColorPreviewCss(p, target) {
     if (target === 'stroke') {
       return !p.stroke || p.stroke === 'none'
-        ? 'repeating-conic-gradient(#1b202b 0% 25%, #2a3140 0% 50%) 50% / 14px 14px'
+        ? 'repeating-conic-gradient(var(--checker-a) 0% 25%, var(--checker-b) 0% 50%) 50% / 14px 14px'
         : p.stroke;
     }
     if (p.fillMode === 'none') {
-      return 'repeating-conic-gradient(#1b202b 0% 25%, #2a3140 0% 50%) 50% / 14px 14px';
+      return 'repeating-conic-gradient(var(--checker-a) 0% 25%, var(--checker-b) 0% 50%) 50% / 14px 14px';
     }
     if (p.fillMode === 'gradient') {
       const stops = Array.isArray(p.gradientStops) && p.gradientStops.length >= 2
@@ -3954,16 +3981,16 @@ export class MobileInterface {
           <div class="color-wheel-stage" id="col-wheel-stage">
             <canvas class="color-wheel-canvas" id="col-wheel-canvas" width="${wheelSize}" height="${wheelSize}"></canvas>
             <svg class="color-wheel-overlay" id="col-wheel-svg" viewBox="0 0 ${wheelSize} ${wheelSize}">
-              <circle cx="${wheelCenter}" cy="${wheelCenter}" r="${wheelRadius}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
-              <line id="col-wheel-axis" x1="${handlesInit.primary.x.toFixed(1)}" y1="${handlesInit.primary.y.toFixed(1)}" x2="${handlesInit.opposite.x.toFixed(1)}" y2="${handlesInit.opposite.y.toFixed(1)}" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" stroke-dasharray="4 3" />
-              <circle cx="${wheelCenter}" cy="${wheelCenter}" r="2.5" fill="rgba(255,255,255,0.5)" />
+              <circle cx="${wheelCenter}" cy="${wheelCenter}" r="${wheelRadius}" fill="none" stroke="var(--wheel-ring)" stroke-width="1" />
+              <line id="col-wheel-axis" x1="${handlesInit.primary.x.toFixed(1)}" y1="${handlesInit.primary.y.toFixed(1)}" x2="${handlesInit.opposite.x.toFixed(1)}" y2="${handlesInit.opposite.y.toFixed(1)}" stroke="var(--wheel-axis)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <circle cx="${wheelCenter}" cy="${wheelCenter}" r="2.5" fill="var(--wheel-axis)" />
               <g id="col-handle-opp" class="color-wheel-handle">
                 <circle id="col-handle-opp-halo" cx="${handlesInit.opposite.x.toFixed(1)}" cy="${handlesInit.opposite.y.toFixed(1)}" r="10" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 2" />
-                <circle id="col-handle-opp-dot" cx="${handlesInit.opposite.x.toFixed(1)}" cy="${handlesInit.opposite.y.toFixed(1)}" r="7" fill="${oppInit.hex}" stroke="#090b10" stroke-width="2" />
+                <circle id="col-handle-opp-dot" cx="${handlesInit.opposite.x.toFixed(1)}" cy="${handlesInit.opposite.y.toFixed(1)}" r="7" fill="${oppInit.hex}" stroke="var(--wheel-dot-stroke)" stroke-width="2" />
               </g>
               <g id="col-handle-pri" class="color-wheel-handle">
                 <circle id="col-handle-pri-halo" cx="${handlesInit.primary.x.toFixed(1)}" cy="${handlesInit.primary.y.toFixed(1)}" r="12" fill="none" stroke="#ffffff" stroke-width="2.5" />
-                <circle id="col-handle-pri-dot" cx="${handlesInit.primary.x.toFixed(1)}" cy="${handlesInit.primary.y.toFixed(1)}" r="8.5" fill="${rgb.hex}" stroke="#090b10" stroke-width="2" />
+                <circle id="col-handle-pri-dot" cx="${handlesInit.primary.x.toFixed(1)}" cy="${handlesInit.primary.y.toFixed(1)}" r="8.5" fill="${rgb.hex}" stroke="var(--wheel-dot-stroke)" stroke-width="2" />
               </g>
             </svg>
           </div>

@@ -586,9 +586,17 @@ export class TimelineManager {
     const canvas = this._rulerCanvas;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const cfg = this.pm.config;
-    const sig = `${trackWidth}|${totalFrames}|${cfg.startFrame}|${cfg.endFrame}|${cfg.fps}|${this.pxPerFrame}|${this.timeUnit}|${dpr}`;
+    const theme = document.documentElement.getAttribute('data-theme') || 'light';
+    const sig = `${trackWidth}|${totalFrames}|${cfg.startFrame}|${cfg.endFrame}|${cfg.fps}|${this.pxPerFrame}|${this.timeUnit}|${dpr}|${theme}`;
     if (this._lastRulerSig === sig) return;
     this._lastRulerSig = sig;
+
+    const styles = getComputedStyle(document.documentElement);
+    const rangeFill = styles.getPropertyValue('--ruler-range-fill').trim() || 'rgba(37, 99, 235, 0.07)';
+    const rangeStroke = styles.getPropertyValue('--ruler-range-stroke').trim() || 'rgba(37, 99, 235, 0.42)';
+    const tickMajor = styles.getPropertyValue('--ruler-tick-major').trim() || 'rgba(15, 23, 42, 0.28)';
+    const tickMinor = styles.getPropertyValue('--ruler-tick-minor').trim() || 'rgba(15, 23, 42, 0.1)';
+    const textColor = styles.getPropertyValue('--ruler-text').trim() || '#475569';
 
     const height = 34;
     canvas.width = trackWidth * dpr;
@@ -601,11 +609,11 @@ export class TimelineManager {
     ctx.clearRect(0, 0, trackWidth, height);
 
     const endX = this._frameToX(cfg.endFrame);
-    ctx.fillStyle = 'rgba(245, 158, 11, 0.08)';
+    ctx.fillStyle = rangeFill;
     ctx.fillRect(0, 0, endX, height);
 
     // End frame marker
-    ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
+    ctx.strokeStyle = rangeStroke;
     ctx.beginPath();
     ctx.moveTo(endX, 0);
     ctx.lineTo(endX, height);
@@ -623,14 +631,14 @@ export class TimelineManager {
     for (let f = cfg.startFrame; f <= cfg.startFrame + totalFrames; f += minorStep) {
       const x = Math.round(this._frameToX(f)) + 0.5;
       const isMajor = (f - cfg.startFrame) % majorStep === 0;
-      ctx.strokeStyle = isMajor ? 'rgba(226, 232, 240, 0.35)' : 'rgba(148, 163, 184, 0.16)';
+      ctx.strokeStyle = isMajor ? tickMajor : tickMinor;
       ctx.beginPath();
       ctx.moveTo(x, isMajor ? 14 : 24);
       ctx.lineTo(x, height);
       ctx.stroke();
 
       if (isMajor) {
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = textColor;
         const label =
           this.timeUnit === 'frames'
             ? `${f}`

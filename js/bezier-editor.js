@@ -48,17 +48,17 @@ export class BezierEditor {
 
         <div class="bez-svg-box">
           <svg class="bez-svg" viewBox="-20 -40 240 280">
-            <rect x="0" y="0" width="200" height="200" fill="#101319" stroke="rgba(255,255,255,0.12)" />
-            <line x1="0" y1="200" x2="200" y2="0" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4" />
-            <line x1="0" y1="100" x2="200" y2="100" stroke="rgba(255,255,255,0.06)" />
-            <line x1="100" y1="0" x2="100" y2="200" stroke="rgba(255,255,255,0.06)" />
-            <path data-bez-curve fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
-            <line data-bez-arm1 stroke="#38bdf8" stroke-width="2" />
-            <line data-bez-arm2 stroke="#38bdf8" stroke-width="2" />
-            <circle cx="0" cy="200" r="5" fill="#94a3b8" />
-            <circle cx="200" cy="0" r="5" fill="#94a3b8" />
-            <circle data-bez-p1 r="14" fill="#38bdf8" stroke="#0e1014" stroke-width="3" style="cursor:grab; touch-action:none;" />
-            <circle data-bez-p2 r="14" fill="#38bdf8" stroke="#0e1014" stroke-width="3" style="cursor:grab; touch-action:none;" />
+            <rect x="0" y="0" width="200" height="200" fill="var(--bg-surface-muted)" stroke="var(--border-strong)" />
+            <line x1="0" y1="200" x2="200" y2="0" stroke="var(--border-strong)" stroke-dasharray="4 4" />
+            <line x1="0" y1="100" x2="200" y2="100" stroke="var(--border-hairline)" />
+            <line x1="100" y1="0" x2="100" y2="200" stroke="var(--border-hairline)" />
+            <path data-bez-curve fill="none" stroke="var(--accent-kf)" stroke-width="3.5" stroke-linecap="round" />
+            <line data-bez-arm1 stroke="var(--accent-vector)" stroke-width="2" />
+            <line data-bez-arm2 stroke="var(--accent-vector)" stroke-width="2" />
+            <circle cx="0" cy="200" r="5" fill="var(--text-muted)" />
+            <circle cx="200" cy="0" r="5" fill="var(--text-muted)" />
+            <circle data-bez-p1 r="14" fill="var(--accent-vector)" stroke="var(--bg-surface)" stroke-width="3" style="cursor:grab; touch-action:none;" />
+            <circle data-bez-p2 r="14" fill="var(--accent-vector)" stroke="var(--bg-surface)" stroke-width="3" style="cursor:grab; touch-action:none;" />
           </svg>
         </div>
 

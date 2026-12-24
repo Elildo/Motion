@@ -1,30 +1,118 @@
-/* Motion Vector Studio — Core Design System, Canvas-First Architecture & Contextual Studios */
+/* Motion Vector Studio — Flat Dual-Theme Design System (Light default + Dark) */
 
-:root {
-  --bg-canvas: #0b0d12;
-  --bg-surface: #13161e;
-  --bg-elevated: #1b202b;
-  --bg-hover: #242a38;
-  --border-hairline: rgba(255, 255, 255, 0.085);
-  --border-strong: rgba(255, 255, 255, 0.16);
+:root,
+[data-theme="light"] {
+  color-scheme: light;
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
+  --bg-canvas: #f2f4f7;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f7f8fa;
+  --bg-elevated: #eff2f6;
+  --bg-hover: #e5e9f0;
+  --border-hairline: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --artboard-outline: rgba(15, 23, 42, 0.16);
+  --canvas-dot: rgba(15, 23, 42, 0.11);
+  --scrim-bg: rgba(15, 23, 42, 0.28);
+  --grip-color: #cbd5e1;
+  --checker-a: #e9edf2;
+  --checker-b: #f8fafc;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
   --text-muted: #64748b;
 
-  --accent-primary: #f59e0b;
-  --accent-primary-dim: rgba(245, 158, 11, 0.16);
-  --accent-vector: #38bdf8;
-  --accent-vector-dim: rgba(56, 189, 248, 0.16);
-  --danger: #ef4444;
-  --success: #22c55e;
+  --accent-primary: #2563eb;
+  --accent-primary-ink: #ffffff;
+  --accent-primary-dim: rgba(37, 99, 235, 0.1);
+  --accent-primary-border: rgba(37, 99, 235, 0.34);
+
+  --accent-vector: #0284c7;
+  --accent-vector-dim: rgba(2, 132, 199, 0.1);
+  --accent-vector-border: rgba(2, 132, 199, 0.34);
+
+  --accent-kf: #d97706;
+  --accent-kf-dim: rgba(217, 119, 6, 0.11);
+  --accent-kf-border: rgba(217, 119, 6, 0.36);
+  --accent-kf-text: #b45309;
+
+  --danger: #dc2626;
+  --danger-text: #b91c1c;
+  --danger-border: rgba(220, 38, 38, 0.32);
+  --danger-dim: rgba(220, 38, 38, 0.08);
+  --success: #16a34a;
+
+  --ruler-tick-major: rgba(15, 23, 42, 0.28);
+  --ruler-tick-minor: rgba(15, 23, 42, 0.1);
+  --ruler-text: #475569;
+  --ruler-range-fill: rgba(37, 99, 235, 0.07);
+  --ruler-range-stroke: rgba(37, 99, 235, 0.42);
+  --kf-summary-bg: #64748b;
+
+  --wheel-axis: rgba(15, 23, 42, 0.45);
+  --wheel-ring: rgba(15, 23, 42, 0.16);
+  --wheel-dot-stroke: #ffffff;
 
   --font-sans: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  --bg-canvas: #0f131a;
+  --bg-surface: #161b24;
+  --bg-surface-muted: #12161e;
+  --bg-elevated: #1e2430;
+  --bg-hover: #272f3f;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --artboard-outline: rgba(255, 255, 255, 0.16);
+  --canvas-dot: rgba(255, 255, 255, 0.065);
+  --scrim-bg: rgba(5, 7, 11, 0.56);
+  --grip-color: rgba(255, 255, 255, 0.22);
+  --checker-a: #1a1f29;
+  --checker-b: #232a37;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #a3b1c6;
+  --text-muted: #7b889c;
+
+  --accent-primary: #3b82f6;
+  --accent-primary-ink: #ffffff;
+  --accent-primary-dim: rgba(59, 130, 246, 0.16);
+  --accent-primary-border: rgba(59, 130, 246, 0.42);
+
+  --accent-vector: #38bdf8;
+  --accent-vector-dim: rgba(56, 189, 248, 0.15);
+  --accent-vector-border: rgba(56, 189, 248, 0.4);
+
+  --accent-kf: #f59e0b;
+  --accent-kf-dim: rgba(245, 158, 11, 0.16);
+  --accent-kf-border: rgba(245, 158, 11, 0.42);
+  --accent-kf-text: #fde68a;
+
+  --danger: #ef4444;
+  --danger-text: #fca5a5;
+  --danger-border: rgba(239, 68, 68, 0.4);
+  --danger-dim: rgba(239, 68, 68, 0.12);
+  --success: #22c55e;
+
+  --ruler-tick-major: rgba(226, 232, 240, 0.32);
+  --ruler-tick-minor: rgba(148, 163, 184, 0.15);
+  --ruler-text: #94a3b8;
+  --ruler-range-fill: rgba(59, 130, 246, 0.1);
+  --ruler-range-stroke: rgba(59, 130, 246, 0.48);
+  --kf-summary-bg: rgba(226, 232, 240, 0.65);
+
+  --wheel-axis: rgba(255, 255, 255, 0.62);
+  --wheel-ring: rgba(255, 255, 255, 0.16);
+  --wheel-dot-stroke: #0f131a;
 }
 
 *,
@@ -66,7 +154,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--accent-vector);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 1px;
 }
 
@@ -78,17 +166,18 @@ textarea:focus-visible {
   overflow: hidden;
   position: relative;
   background: var(--bg-canvas);
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
-/* ==================== COMPACT TOP BAR ==================== */
+/* ==================== COMPACT FLAT TOP BAR ==================== */
 .mvs-topbar {
   height: 48px;
   min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 0 10px;
+  gap: 10px;
+  padding: 0 12px;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-hairline);
   z-index: 30;
@@ -98,7 +187,7 @@ textarea:focus-visible {
 .mvs-topbar-left {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
   flex: 1;
 }
@@ -110,16 +199,23 @@ textarea:focus-visible {
   padding: 5px 8px;
   font-size: 14px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   min-width: 72px;
   width: 100%;
-  max-width: 240px;
+  max-width: 260px;
   text-overflow: ellipsis;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.mvs-project-title:hover {
+  background: var(--bg-surface-muted);
+  border-color: var(--border-hairline);
 }
 
 .mvs-project-title:focus {
-  background: var(--bg-elevated);
-  border-color: var(--border-strong);
+  background: var(--bg-surface);
+  border-color: var(--accent-primary);
 }
 
 .mvs-topbar-actions {
@@ -129,9 +225,17 @@ textarea:focus-visible {
   flex-shrink: 0;
 }
 
+.mvs-topbar-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border-hairline);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
 .mvs-icon-btn {
-  min-width: 38px;
-  min-height: 38px;
+  min-width: 36px;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -140,22 +244,36 @@ textarea:focus-visible {
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
   cursor: pointer;
-  transition: background 150ms ease, color 150ms ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .mvs-icon-btn:hover {
-  background: var(--bg-hover);
+  background: var(--bg-elevated);
   color: var(--text-primary);
 }
 
 .mvs-icon-btn:disabled {
-  opacity: 0.32;
+  opacity: 0.35;
   cursor: default;
+}
+
+/* Theme toggle icon visibility */
+.mvs-theme-btn .mvs-icon-sun {
+  display: none;
+}
+.mvs-theme-btn .mvs-icon-moon {
+  display: block;
+}
+[data-theme="dark"] .mvs-theme-btn .mvs-icon-sun {
+  display: block;
+}
+[data-theme="dark"] .mvs-theme-btn .mvs-icon-moon {
+  display: none;
 }
 
 .mvs-top-primary-btn {
   height: 34px;
-  padding: 0 12px;
+  padding: 0 14px;
   border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 600;
@@ -163,8 +281,14 @@ textarea:focus-visible {
   flex-shrink: 0;
   cursor: pointer;
   background: var(--accent-primary);
-  color: #090b0f;
+  color: var(--accent-primary-ink);
   border: none;
+  margin-left: 2px;
+  transition: opacity 140ms ease, background-color 140ms ease;
+}
+
+.mvs-top-primary-btn:hover {
+  opacity: 0.92;
 }
 
 /* ==================== WORKSPACE & PREDOMINANT CANVAS ==================== */
@@ -191,17 +315,17 @@ textarea:focus-visible {
 }
 
 .mvs-stage-meta {
-  height: 24px;
-  min-height: 24px;
+  height: 28px;
+  min-height: 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 0 10px;
+  padding: 0 12px;
   font-size: 11px;
   color: var(--text-secondary);
   border-bottom: 1px solid var(--border-hairline);
-  background: rgba(19, 22, 30, 0.72);
+  background: var(--bg-surface-muted);
   contain: layout style;
 }
 
@@ -209,12 +333,13 @@ textarea:focus-visible {
   min-width: 68px;
   text-align: right;
   display: inline-block;
+  color: var(--text-muted);
 }
 
 .mvs-stage-meta-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .mvs-zoom-badge {
@@ -222,16 +347,22 @@ textarea:focus-visible {
   padding: 0 6px;
   border-radius: 4px;
   border: 1px solid var(--border-hairline);
-  background: var(--bg-elevated);
-  color: var(--accent-vector);
+  background: var(--bg-surface);
+  color: var(--text-primary);
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.mvs-zoom-badge:hover {
+  border-color: var(--border-strong);
 }
 
 .mvs-zoom-badge.active {
-  border-color: var(--accent-vector);
-  background: var(--accent-vector-dim);
+  border-color: var(--accent-primary-border);
+  background: var(--accent-primary-dim);
+  color: var(--accent-primary);
 }
 
 /* SVG Composition Stage */
@@ -242,7 +373,8 @@ textarea:focus-visible {
   overflow: hidden;
   display: block;
   touch-action: none;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
@@ -269,7 +401,7 @@ textarea:focus-visible {
   left: 0;
   top: 0;
   transform-origin: 0 0;
-  outline: 1px solid var(--border-strong);
+  outline: 1px solid var(--artboard-outline);
 }
 
 .mvs-svg-canvas {
@@ -292,17 +424,17 @@ textarea:focus-visible {
   overflow: visible;
 }
 
-/* ==================== FLOATING STUDIO BARS ==================== */
+/* ==================== FLAT FLOATING STUDIO BARS ==================== */
 .mvs-nav-floating {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  top: 12px;
+  left: 12px;
   z-index: 12;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 5px;
-  max-width: calc(100% - 16px);
+  gap: 6px;
+  max-width: calc(100% - 24px);
   pointer-events: none;
 }
 
@@ -314,15 +446,12 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 3px;
+  padding: 4px;
   max-width: 100%;
   overflow-x: auto;
-  background: rgba(19, 22, 30, 0.9);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
 }
 
 .mvs-nav-subbar[hidden],
@@ -332,10 +461,10 @@ textarea:focus-visible {
 }
 
 .mvs-nav-btn {
-  min-width: 36px;
-  height: 34px;
+  min-width: 34px;
+  height: 32px;
   padding: 0 7px;
-  border: none;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-secondary);
@@ -344,20 +473,22 @@ textarea:focus-visible {
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .mvs-nav-btn:hover {
-  background: var(--bg-hover);
+  background: var(--bg-elevated);
   color: var(--text-primary);
 }
 
 .mvs-nav-btn.active {
   background: var(--accent-primary-dim);
   color: var(--accent-primary);
+  border-color: var(--accent-primary-border);
 }
 
 .mvs-sub-btn {
-  min-height: 30px;
+  min-height: 28px;
   padding: 0 9px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -368,26 +499,27 @@ textarea:focus-visible {
   white-space: nowrap;
   cursor: pointer;
   flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .mvs-sub-btn:hover {
-  background: var(--bg-hover);
+  background: var(--bg-elevated);
   color: var(--text-primary);
 }
 
 .mvs-sub-btn.active {
   background: var(--accent-vector-dim);
   color: var(--accent-vector);
-  border-color: rgba(56, 189, 248, 0.35);
+  border-color: var(--accent-vector-border);
 }
 
 .mvs-sub-select {
   min-height: 28px;
-  max-width: 112px;
+  max-width: 116px;
   padding: 0 6px;
   border: 1px solid var(--border-hairline);
-  border-radius: 6px;
-  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-muted);
   color: var(--text-primary);
   font-size: 11px;
   font-weight: 600;
@@ -395,11 +527,11 @@ textarea:focus-visible {
 }
 
 .mvs-overlap-picker {
-  border-color: rgba(245, 158, 11, 0.45);
+  border-color: var(--accent-kf-border);
 }
 
 .mvs-overlap-label {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-muted);
   padding: 0 6px;
   white-space: nowrap;
@@ -408,8 +540,8 @@ textarea:focus-visible {
 /* Bottom-Left Floating Creation Trigger + Popover */
 .mvs-create-floating {
   position: absolute;
-  left: 10px;
-  bottom: 10px;
+  left: 12px;
+  bottom: 12px;
   z-index: 14;
   display: flex;
   flex-direction: column;
@@ -421,19 +553,16 @@ textarea:focus-visible {
 .mvs-create-popover {
   pointer-events: auto;
   display: grid;
-  grid-template-columns: repeat(2, minmax(112px, 1fr));
+  grid-template-columns: repeat(2, minmax(116px, 1fr));
   gap: 4px;
   padding: 6px;
-  background: rgba(19, 22, 30, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
 }
 
 .mvs-create-item {
-  min-height: 40px;
+  min-height: 38px;
   padding: 6px 10px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -446,19 +575,20 @@ textarea:focus-visible {
   gap: 8px;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .mvs-create-item:hover {
-  background: var(--bg-hover);
+  background: var(--bg-elevated);
   border-color: var(--border-hairline);
 }
 
 .mvs-tool-btn {
   min-width: 34px;
-  height: 34px;
-  padding: 0 9px;
+  height: 32px;
+  padding: 0 10px;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-size: 12px;
@@ -469,7 +599,8 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .mvs-tool-create-trigger {
@@ -480,33 +611,36 @@ textarea:focus-visible {
 .mvs-tool-btn.active {
   background: var(--accent-vector-dim);
   color: var(--accent-vector);
+  border-color: var(--accent-vector-border);
 }
 
+.mvs-tool-create-trigger:hover,
 .mvs-tool-create-trigger.active {
   background: var(--accent-primary-dim);
   color: var(--accent-primary);
+  border-color: var(--accent-primary-border);
 }
 
 .mvs-tool-sep {
   width: 1px;
   height: 18px;
   background: var(--border-hairline);
-  margin: 0 2px;
+  margin: 0 3px;
   flex-shrink: 0;
 }
 
-/* Contextual Bar for Selected Object (Floats cleanly bottom-center above creation/FAB when active) */
+/* Contextual Bar for Selected Object */
 .mvs-context-bar {
   position: absolute;
   left: 50%;
   bottom: 58px;
   transform: translateX(-50%);
   z-index: 13;
-  max-width: calc(100% - 20px);
+  max-width: calc(100% - 24px);
 }
 
 .mvs-ctx-btn {
-  min-height: 34px;
+  min-height: 32px;
   padding: 0 10px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -520,6 +654,7 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .mvs-ctx-btn[hidden] {
@@ -527,49 +662,46 @@ textarea:focus-visible {
 }
 
 .mvs-ctx-btn:hover {
-  background: var(--bg-hover);
+  background: var(--bg-elevated);
 }
 
 .mvs-ctx-primary {
-  background: var(--accent-vector-dim);
-  color: var(--accent-vector);
-  border-color: rgba(56, 189, 248, 0.3);
+  background: var(--accent-primary-dim);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary-border);
 }
 
 .mvs-ctx-kf {
-  color: var(--accent-primary);
+  color: var(--accent-kf);
   min-width: 34px;
   justify-content: center;
 }
 
 .mvs-ctx-danger {
-  color: #fca5a5;
+  color: var(--danger-text);
 }
 
 /* State A: Independent Right-Edge Floating Layers Button */
 .mvs-layers-fab {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  right: 12px;
+  bottom: 12px;
   z-index: 15;
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-strong);
-  background: rgba(19, 22, 30, 0.9);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--bg-surface);
   color: var(--text-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease, background 150ms ease;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease, background-color 140ms ease;
 }
 
 .mvs-layers-fab:hover {
-  border-color: var(--accent-vector);
+  border-color: var(--accent-primary);
   background: var(--bg-elevated);
 }
 
@@ -579,15 +711,15 @@ textarea:focus-visible {
 
 .mvs-layers-fab-count {
   position: absolute;
-  top: -5px;
-  right: -5px;
+  top: -6px;
+  right: -6px;
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
   border-radius: 9px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
-  color: var(--text-secondary);
+  background: var(--accent-primary);
+  border: 1.5px solid var(--bg-surface);
+  color: var(--accent-primary-ink);
   font-size: 10px;
   font-weight: 700;
   display: inline-flex;
@@ -600,11 +732,11 @@ textarea:focus-visible {
   pointer-events: none;
 }
 
-/* ==================== STATE B: INDEPENDENT SIDE DRAWERS (LAYERS & PROJECT) ==================== */
+/* ==================== STATE B: INDEPENDENT SIDE DRAWERS ==================== */
 .mvs-drawer-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(5, 7, 11, 0.45);
+  background: var(--scrim-bg);
   z-index: 34;
 }
 
@@ -617,11 +749,10 @@ textarea:focus-visible {
   top: 0;
   right: 0;
   bottom: 0;
-  width: clamp(256px, 68%, 350px);
+  width: clamp(260px, 70%, 350px);
   max-width: calc(100vw - 24px);
   background: var(--bg-surface);
   border-left: 1px solid var(--border-strong);
-  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.52);
   z-index: 36;
   display: flex;
   flex-direction: column;
@@ -640,11 +771,10 @@ textarea:focus-visible {
   top: 0;
   left: 0;
   bottom: 0;
-  width: clamp(268px, 78%, 360px);
+  width: clamp(272px, 78%, 360px);
   max-width: calc(100vw - 20px);
   background: var(--bg-surface);
   border-right: 1px solid var(--border-strong);
-  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.52);
   z-index: 38;
   display: flex;
   flex-direction: column;
@@ -679,7 +809,7 @@ textarea:focus-visible {
 .mvs-drawer-title {
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--text-primary);
 }
 
@@ -691,16 +821,16 @@ textarea:focus-visible {
 .mvs-drawer-header-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .mvs-layers-add-menu {
-  padding: 8px 10px;
+  padding: 8px 12px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   border-bottom: 1px solid var(--border-hairline);
-  background: var(--bg-elevated);
+  background: var(--bg-surface-muted);
 }
 
 .mvs-layers-add-menu[hidden] {
@@ -708,12 +838,12 @@ textarea:focus-visible {
 }
 
 .mvs-drawer-quick-actions {
-  padding: 10px 12px;
+  padding: 12px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 8px;
   border-bottom: 1px solid var(--border-hairline);
-  background: rgba(255, 255, 255, 0.015);
+  background: var(--bg-surface-muted);
 }
 
 .mvs-drawer-quick-actions .mvs-btn-primary {
@@ -723,14 +853,14 @@ textarea:focus-visible {
 .mvs-btn-primary-soft {
   background: var(--accent-primary-dim);
   color: var(--accent-primary);
-  border-color: rgba(245, 158, 11, 0.35);
+  border-color: var(--accent-primary-border);
 }
 
 /* ==================== CONTEXTUAL PROPERTIES BOTTOM SHEET (3 STATES) ==================== */
 .mvs-sheet-scrim {
   position: fixed;
   inset: 0;
-  background: rgba(5, 7, 11, 0.48);
+  background: var(--scrim-bg);
   z-index: 44;
 }
 
@@ -749,8 +879,7 @@ textarea:focus-visible {
   max-height: 84dvh;
   background: var(--bg-surface);
   border-top: 1px solid var(--border-strong);
-  border-radius: 16px 16px 0 0;
-  box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.56);
+  border-radius: 14px 14px 0 0;
   z-index: 48;
   display: flex;
   flex-direction: column;
@@ -787,8 +916,8 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  padding: 0 10px 6px;
+  gap: 8px;
+  padding: 0 12px;
   border-bottom: 1px solid var(--border-hairline);
   flex-shrink: 0;
 }
@@ -796,7 +925,7 @@ textarea:focus-visible {
 .mvs-props-sheet-tabs {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   overflow-x: auto;
   flex: 1;
 }
@@ -806,6 +935,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 2px;
   flex-shrink: 0;
+  padding-bottom: 4px;
 }
 
 .mvs-props-sheet-body {
@@ -826,8 +956,7 @@ textarea:focus-visible {
   max-height: 88dvh;
   background: var(--bg-surface);
   border-top: 1px solid var(--border-strong);
-  border-radius: 16px 16px 0 0;
-  box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.6);
+  border-radius: 14px 14px 0 0;
   z-index: 50;
   display: flex;
   flex-direction: column;
@@ -844,14 +973,14 @@ textarea:focus-visible {
 
 .mvs-text-studio-header {
   min-height: 52px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   border-bottom: 1px solid var(--border-hairline);
   background: var(--bg-surface);
-  border-radius: 16px 16px 0 0;
+  border-radius: 14px 14px 0 0;
   flex-shrink: 0;
 }
 
@@ -873,8 +1002,8 @@ textarea:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  padding: 5px 8px;
+  gap: 8px;
+  padding: 6px 12px;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-hairline);
 }
@@ -887,44 +1016,56 @@ textarea:focus-visible {
 }
 
 .mvs-tbtn {
-  min-width: 34px;
-  height: 34px;
+  min-width: 32px;
+  height: 32px;
   border: 1px solid var(--border-hairline);
-  background: var(--bg-elevated);
+  background: var(--bg-surface-muted);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 11px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.mvs-tbtn:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
 }
 
 .mvs-tbtn-kf {
   min-width: 36px;
-  background: rgba(56, 189, 248, 0.1);
-  border-color: rgba(56, 189, 248, 0.34);
-  color: var(--accent-vector);
+  background: var(--accent-kf-dim);
+  border-color: var(--accent-kf-border);
+  color: var(--accent-kf);
   font-weight: 700;
   font-size: 11px;
   letter-spacing: -0.02em;
 }
 
 .mvs-tbtn-kf:hover {
-  background: var(--accent-vector-dim);
+  background: var(--accent-kf-dim);
+  border-color: var(--accent-kf);
 }
 
 .mvs-tbtn-play {
-  min-width: 42px;
+  min-width: 40px;
   background: var(--accent-primary);
-  color: #090b0f;
+  color: var(--accent-primary-ink);
   border-color: transparent;
   font-weight: 700;
 }
 
+.mvs-tbtn-play:hover {
+  background: var(--accent-primary);
+  opacity: 0.9;
+}
+
 .mvs-mode-btn {
   height: 30px;
-  padding: 0 7px;
+  padding: 0 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
   background: transparent;
@@ -933,20 +1074,27 @@ textarea:focus-visible {
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.mvs-mode-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
 }
 
 .mvs-mode-btn.active {
   background: var(--accent-primary-dim);
   color: var(--accent-primary);
-  border-color: rgba(245, 158, 11, 0.4);
+  border-color: var(--accent-primary-border);
 }
 
 .mvs-speed-select {
   height: 30px;
-  padding: 0 5px;
+  padding: 0 6px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
-  background: var(--bg-elevated);
+  background: var(--bg-surface-muted);
+  color: var(--text-primary);
   font-size: 11px;
   font-family: var(--font-mono);
 }
@@ -954,8 +1102,9 @@ textarea:focus-visible {
 .mvs-time-readout {
   font-size: 11px;
   color: var(--text-primary);
-  padding-left: 4px;
+  padding-left: 6px;
   white-space: nowrap;
+  font-weight: 500;
 }
 
 /* ==================== PERSISTENT 3-STATE TIMELINE DOCK ==================== */
@@ -989,13 +1138,13 @@ textarea:focus-visible {
 }
 
 .mvs-tl-resize-handle {
-  height: 22px;
-  min-height: 22px;
+  height: 24px;
+  min-height: 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 8px;
-  background: #10131a;
+  padding: 0 12px;
+  background: var(--bg-surface-muted);
   border-bottom: 1px solid var(--border-hairline);
   cursor: ns-resize;
   touch-action: none;
@@ -1006,24 +1155,30 @@ textarea:focus-visible {
   width: 36px;
   height: 3px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.24);
+  background: var(--grip-color);
 }
 
 .mvs-tl-header-label {
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
 }
 
 .mvs-tl-size-btn {
-  min-width: 34px;
+  min-width: 32px;
   height: 20px;
   border: none;
+  border-radius: 4px;
   background: transparent;
   color: var(--text-secondary);
   font-size: 13px;
   cursor: pointer;
+}
+
+.mvs-tl-size-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
 }
 
 .mvs-timeline-host {
@@ -1035,22 +1190,28 @@ textarea:focus-visible {
 }
 
 .mvs-dock-tab {
-  height: 34px;
-  padding: 0 11px;
+  height: 38px;
+  padding: 0 12px;
   border: none;
   background: transparent;
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 600;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.mvs-dock-tab:hover {
+  color: var(--text-primary);
 }
 
 .mvs-dock-tab.active {
-  background: var(--bg-elevated);
+  background: transparent;
   color: var(--accent-primary);
+  box-shadow: inset 0 -2px 0 var(--accent-primary);
 }
 
 .mvs-panel {
@@ -1066,7 +1227,7 @@ textarea:focus-visible {
 
 /* ==================== SHARED PANELS & CONTROLS ==================== */
 .panel-section {
-  padding: 12px;
+  padding: 14px;
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -1092,7 +1253,7 @@ textarea:focus-visible {
 .prop-group-trigger {
   width: 100%;
   min-height: 44px;
-  padding: 10px 12px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1103,14 +1264,15 @@ textarea:focus-visible {
   font-weight: 600;
   cursor: pointer;
   text-align: left;
+  transition: background-color 120ms ease;
 }
 
 .prop-group-trigger:hover {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-surface-muted);
 }
 
 .prop-group-body {
-  padding: 4px 12px 12px;
+  padding: 4px 14px 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1120,14 +1282,15 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 8px;
-  background: var(--bg-elevated);
+  padding: 10px;
+  background: var(--bg-surface-muted);
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
 }
 
 .prop-row.is-animated {
-  border-color: rgba(245, 158, 11, 0.35);
+  border-color: var(--accent-kf-border);
+  background: var(--accent-kf-dim);
 }
 
 .prop-row-head {
@@ -1151,28 +1314,34 @@ textarea:focus-visible {
 
 .kf-nav-btn,
 .kf-toggle-btn {
-  min-width: 30px;
-  height: 30px;
+  min-width: 28px;
+  height: 28px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 11px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
+.kf-nav-btn:hover,
+.kf-toggle-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
 .kf-toggle-btn.has-kf {
-  background: var(--accent-primary);
-  color: #090b0f;
+  background: var(--accent-kf);
+  color: #ffffff;
   border-color: transparent;
 }
 
 .kf-toggle-btn.is-animated-elsewhere {
-  color: var(--accent-primary);
-  border-color: rgba(245, 158, 11, 0.5);
+  color: var(--accent-kf);
+  border-color: var(--accent-kf-border);
 }
 
 .prop-inputs-line {
@@ -1191,12 +1360,19 @@ textarea:focus-visible {
 .mvs-select,
 .mvs-textarea {
   background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 6px 8px;
   font-size: 12px;
   color: var(--text-primary);
   min-height: 36px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.mvs-input:focus,
+.mvs-select:focus,
+.mvs-textarea:focus {
+  border-color: var(--accent-primary);
 }
 
 .mvs-num-input {
@@ -1211,37 +1387,48 @@ textarea:focus-visible {
   height: 36px;
   padding: 2px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
 .mvs-btn {
-  min-height: 38px;
+  min-height: 36px;
   padding: 0 12px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
   color: var(--text-primary);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.mvs-btn:hover {
+  background: var(--bg-elevated);
 }
 
 .mvs-btn-primary {
   background: var(--accent-primary);
-  color: #090b0f;
+  color: var(--accent-primary-ink);
   border-color: transparent;
 }
 
+.mvs-btn-primary:hover {
+  background: var(--accent-primary);
+  opacity: 0.92;
+}
+
 .mvs-btn-danger {
-  color: #fca5a5;
-  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+  background: var(--danger-dim);
 }
 
 .mvs-chip-btn {
-  min-height: 32px;
+  min-height: 30px;
   padding: 4px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
@@ -1251,18 +1438,23 @@ textarea:focus-visible {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
-.mvs-chip-btn:hover,
+.mvs-chip-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
 .mvs-chip-btn.active {
   background: var(--accent-primary-dim);
   color: var(--accent-primary);
-  border-color: rgba(245, 158, 11, 0.45);
+  border-color: var(--accent-primary-border);
 }
 
-/* ==================== LAYERS PANEL (HIERARCHY, SEARCH, MINIATURES, DRAG) ==================== */
+/* ==================== LAYERS PANEL ==================== */
 .layers-search-wrap {
-  padding: 8px 10px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--border-hairline);
   display: flex;
   align-items: center;
@@ -1272,14 +1464,14 @@ textarea:focus-visible {
 .layers-search-input {
   flex: 1;
   min-width: 0;
-  background: var(--bg-elevated);
+  background: var(--bg-surface-muted);
 }
 
 .layers-toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -1287,31 +1479,35 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 6px 12px;
   border-bottom: 1px solid var(--border-hairline);
-  background: rgba(15, 19, 26, 0.55);
+  background: var(--bg-surface-muted);
 }
 
 .layers-type-select {
   flex: 1;
   min-width: 0;
-  min-height: 36px;
+  min-height: 34px;
   font-size: 12px;
 }
 
 .layer-row {
   display: flex;
   align-items: center;
-  gap: 5px;
-  min-height: 48px;
-  padding: 4px 8px;
+  gap: 6px;
+  min-height: 46px;
+  padding: 4px 10px;
   border-bottom: 1px solid var(--border-hairline);
   cursor: pointer;
-  transition: background 120ms ease;
+  transition: background-color 120ms ease;
+}
+
+.layer-row:hover {
+  background: var(--bg-surface-muted);
 }
 
 .layer-row.selected {
-  background: var(--accent-vector-dim);
+  background: var(--accent-primary-dim);
 }
 
 .layer-row.is-drag-source {
@@ -1328,12 +1524,12 @@ textarea:focus-visible {
 }
 
 .layer-row.drag-over-inside {
-  background: var(--accent-primary-dim);
+  background: var(--accent-kf-dim);
 }
 
 .layer-drag-handle {
-  width: 24px;
-  height: 36px;
+  width: 22px;
+  height: 34px;
   border: none;
   background: transparent;
   color: var(--text-muted);
@@ -1366,6 +1562,7 @@ textarea:focus-visible {
   padding: 4px 2px;
   font-size: 13px;
   font-weight: 500;
+  color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1373,8 +1570,8 @@ textarea:focus-visible {
 }
 
 .layer-mini-btn {
-  min-width: 32px;
-  height: 32px;
+  min-width: 30px;
+  height: 30px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
@@ -1459,8 +1656,8 @@ textarea:focus-visible {
   flex: 1;
   -webkit-appearance: none;
   appearance: none;
-  height: 14px;
-  border-radius: 7px;
+  height: 12px;
+  border-radius: 6px;
   border: 1px solid var(--border-strong);
   outline: none;
 }
@@ -1472,8 +1669,7 @@ textarea:focus-visible {
   height: 18px;
   border-radius: 50%;
   background: #ffffff;
-  border: 2px solid #090b10;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--text-primary);
   cursor: pointer;
 }
 
@@ -1489,14 +1685,14 @@ textarea:focus-visible {
   flex-direction: column;
   gap: 4px;
   padding: 6px 8px;
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   min-width: 0;
 }
 
 .color-harmony-card.is-opposite {
-  border-color: rgba(245, 158, 11, 0.35);
+  border-color: var(--accent-kf-border);
 }
 
 .color-harmony-head {
@@ -1519,8 +1715,8 @@ textarea:focus-visible {
 .color-harmony-swatch {
   width: 22px;
   height: 22px;
-  border-radius: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
   flex-shrink: 0;
 }
 
@@ -1539,7 +1735,7 @@ textarea:focus-visible {
   padding: 0 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   color: var(--text-primary);
   font-size: 14px;
   font-weight: 700;
@@ -1547,7 +1743,7 @@ textarea:focus-visible {
 }
 
 .color-harmony-swap:hover {
-  background: var(--bg-hover);
+  background: var(--bg-elevated);
   border-color: var(--accent-primary);
   color: var(--accent-primary);
 }
@@ -1557,10 +1753,10 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 0 7px;
+  padding: 0 8px;
   height: 28px;
   border-radius: var(--radius-sm);
-  background: var(--bg-canvas);
+  background: var(--bg-surface-muted);
   border: 1px solid var(--border-hairline);
   font-size: 11px;
   font-weight: 600;
@@ -1570,9 +1766,9 @@ textarea:focus-visible {
 .mvs-eyedrop-swatch {
   width: 14px;
   height: 14px;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: #38bdf8;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  background: var(--accent-vector);
   flex-shrink: 0;
 }
 
@@ -1598,9 +1794,8 @@ textarea:focus-visible {
   height: 80px;
   border-radius: 50%;
   padding: 4px;
-  background: #38bdf8;
-  border: 2px solid #ffffff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  background: var(--accent-vector);
+  border: 2px solid var(--bg-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1611,7 +1806,7 @@ textarea:focus-visible {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: #0b0e14;
+  background: var(--bg-surface-muted);
   image-rendering: pixelated;
 }
 
@@ -1620,21 +1815,20 @@ textarea:focus-visible {
   align-items: center;
   gap: 6px;
   padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(11, 14, 20, 0.92);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   color: var(--text-primary);
   font-size: 11px;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 .mvs-eyedrop-loupe-opp {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: #f59e0b;
+  border: 1px solid var(--border-strong);
+  background: var(--accent-kf);
 }
 
 .grad-stops-list {
@@ -1676,8 +1870,8 @@ textarea:focus-visible {
 
 /* ==================== PATH NODES EDITOR ==================== */
 .path-node-card {
-  padding: 8px;
-  background: var(--bg-elevated);
+  padding: 10px;
+  background: var(--bg-surface-muted);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   display: flex;
@@ -1695,7 +1889,7 @@ textarea:focus-visible {
 .mvs-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(5, 7, 11, 0.82);
+  background: var(--scrim-bg);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1712,17 +1906,17 @@ textarea:focus-visible {
   max-height: 88dvh;
   background: var(--bg-surface);
   border-top: 1px solid var(--border-strong);
-  border-radius: 18px 18px 0 0;
+  border-radius: 14px 14px 0 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
 .mvs-sheet-grip {
-  width: 42px;
+  width: 40px;
   height: 4px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.22);
+  background: var(--grip-color);
   margin: 10px auto 2px;
 }
 
@@ -1730,7 +1924,7 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 16px 12px;
+  padding: 10px 16px 12px;
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -1738,6 +1932,7 @@ textarea:focus-visible {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
+  color: var(--text-primary);
 }
 
 .mvs-sheet-body {
@@ -1809,12 +2004,13 @@ textarea:focus-visible {
 
 .bez-nums-grid input {
   width: 100%;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 6px;
   font-family: var(--font-mono);
   font-size: 12px;
+  color: var(--text-primary);
 }
 
 .bez-presets {
@@ -1826,9 +2022,9 @@ textarea:focus-visible {
 /* Progress Bar & Notices */
 .mvs-progress-bar {
   width: 100%;
-  height: 10px;
+  height: 8px;
   background: var(--bg-elevated);
-  border-radius: 5px;
+  border-radius: 4px;
   overflow: hidden;
   border: 1px solid var(--border-hairline);
 }
@@ -1844,30 +2040,30 @@ textarea:focus-visible {
   padding: 10px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
-  background: var(--bg-elevated);
+  background: var(--bg-surface-muted);
   font-size: 12px;
   color: var(--text-secondary);
 }
 
 .mvs-notice.warn {
-  border-color: rgba(245, 158, 11, 0.45);
-  color: #fde68a;
+  border-color: var(--accent-kf-border);
+  background: var(--accent-kf-dim);
+  color: var(--accent-kf-text);
 }
 
 .mvs-toast {
   position: fixed;
-  top: 56px;
+  top: 58px;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border-strong);
   padding: 8px 14px;
   border-radius: var(--radius-md);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   z-index: 80;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   max-width: calc(100vw - 24px);
 }
 
@@ -1894,7 +2090,7 @@ textarea:focus-visible {
   .mvs-desktop-left {
     display: flex;
     flex-direction: column;
-    width: 276px;
+    width: 272px;
     border-right: 1px solid var(--border-hairline);
     background: var(--bg-surface);
     overflow: hidden;
@@ -1903,7 +2099,7 @@ textarea:focus-visible {
   .mvs-desktop-right {
     display: flex;
     flex-direction: column;
-    width: 348px;
+    width: 344px;
     border-left: 1px solid var(--border-hairline);
     background: var(--bg-surface);
     overflow: hidden;
@@ -1924,7 +2120,7 @@ textarea:focus-visible {
   }
 
   .mvs-sheet {
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     border: 1px solid var(--border-strong);
     max-height: 84vh;
   }
@@ -1941,7 +2137,7 @@ textarea:focus-visible {
   align-items: baseline;
   gap: 6px;
   padding: 10px;
-  background: #0d1017;
+  background: var(--bg-surface-muted);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   min-height: 52px;
@@ -1953,18 +2149,18 @@ textarea:focus-visible {
   padding: 6px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   cursor: pointer;
   text-align: left;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: border-color 140ms ease, background 140ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .rt-span-chip.active {
   border-color: var(--accent-primary);
-  background: rgba(245, 158, 11, 0.12);
+  background: var(--accent-primary-dim);
 }
 
 .rt-span-index {
@@ -1985,15 +2181,15 @@ textarea:focus-visible {
 .rt-scope-bar {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 4px;
   padding: 4px;
-  background: var(--bg-canvas);
+  background: var(--bg-elevated);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
 }
 
 .rt-scope-btn {
-  min-height: 40px;
+  min-height: 36px;
   border: none;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -2004,7 +2200,7 @@ textarea:focus-visible {
 }
 
 .rt-scope-btn.active {
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   color: var(--accent-primary);
 }
 
@@ -2015,16 +2211,16 @@ textarea:focus-visible {
 }
 
 .rt-actions-row .mvs-chip-btn {
-  min-height: 36px;
+  min-height: 34px;
 }
 
 .rt-font-row {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 8px;
-  background: rgba(245, 158, 11, 0.08);
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 10px;
+  background: var(--accent-kf-dim);
+  border: 1px solid var(--accent-kf-border);
   border-radius: var(--radius-sm);
 }
 
@@ -2034,7 +2230,7 @@ textarea:focus-visible {
   justify-content: space-between;
   gap: 8px;
   font-size: 12px;
-  color: #fde68a;
+  color: var(--accent-kf-text);
 }
 
 .rt-textarea {
@@ -2085,13 +2281,13 @@ textarea:focus-visible {
   grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
   gap: 4px;
   padding: 4px;
-  background: var(--bg-canvas);
+  background: var(--bg-elevated);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
 }
 
 .rt-tab-btn {
-  min-height: 38px;
+  min-height: 36px;
   padding: 0 6px;
   border: none;
   border-radius: var(--radius-sm);
@@ -2100,13 +2296,13 @@ textarea:focus-visible {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .rt-tab-btn.active {
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   color: var(--accent-primary);
-  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35);
+  box-shadow: inset 0 0 0 1px var(--accent-primary-border);
 }
 
 .rt-anim-sec {
@@ -2119,8 +2315,8 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 8px;
-  background: var(--bg-canvas);
+  padding: 10px;
+  background: var(--bg-surface-muted);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
 }
@@ -2139,22 +2335,22 @@ textarea:focus-visible {
 
 .rt-seg-btn {
   flex: 1 1 auto;
-  min-height: 36px;
+  min-height: 34px;
   padding: 4px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   color: var(--text-secondary);
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
 }
 
 .rt-seg-btn.active {
-  background: rgba(245, 158, 11, 0.16);
-  border-color: var(--accent-primary);
-  color: var(--text-primary);
+  background: var(--accent-primary-dim);
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
 }
 
 .rt-preset-group {
@@ -2174,27 +2370,28 @@ textarea:focus-visible {
 }
 
 .rt-preset-btn {
-  min-height: 40px;
+  min-height: 38px;
   padding: 6px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   color: var(--text-primary);
   font-size: 12px;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
 }
 
 .rt-preset-btn:hover {
   border-color: var(--border-strong);
+  background: var(--bg-surface-muted);
 }
 
 .rt-preset-btn.active {
   border-color: var(--accent-primary);
-  background: rgba(245, 158, 11, 0.16);
-  color: #fde68a;
+  background: var(--accent-primary-dim);
+  color: var(--accent-primary);
 }
 
 /* ==================== SHAPE ANIMATION PRESETS ==================== */
@@ -2212,15 +2409,16 @@ textarea:focus-visible {
   padding: 8px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   color: var(--text-primary);
   text-align: left;
   cursor: pointer;
-  transition: border-color 140ms ease, background 140ms ease, transform 100ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 100ms ease;
 }
 
 .sp-preset-card:hover:not(:disabled) {
   border-color: var(--border-strong);
+  background: var(--bg-surface-muted);
 }
 
 .sp-preset-card:active:not(:disabled) {
@@ -2229,7 +2427,7 @@ textarea:focus-visible {
 
 .sp-preset-card.active {
   border-color: var(--accent-primary);
-  background: rgba(245, 158, 11, 0.14);
+  background: var(--accent-primary-dim);
 }
 
 .sp-preset-card:disabled {
@@ -2243,15 +2441,15 @@ textarea:focus-visible {
   justify-content: center;
   width: 30px;
   height: 30px;
-  border-radius: 7px;
-  background: rgba(148, 163, 184, 0.1);
-  color: var(--accent-secondary, #38bdf8);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  color: var(--accent-vector);
   flex-shrink: 0;
 }
 
 .sp-preset-card.active .sp-preset-icon {
-  background: rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
 }
 
 .sp-preset-meta {
@@ -2277,4 +2475,3 @@ textarea:focus-visible {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-

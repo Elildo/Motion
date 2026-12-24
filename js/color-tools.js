@@ -380,13 +380,17 @@ export class CompositionSampler {
     const cell = w / grid;
     const half = Math.floor(grid / 2);
 
+    const isDark = typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark';
+    const emptyFill = isDark ? '#0f131a' : '#f2f4f7';
+    const gridStroke = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 23, 42, 0.12)';
+
     if (this._ready && this._imageData && typeof sample?.px === 'number' && typeof sample?.py === 'number') {
       const data = this._imageData.data;
       for (let gy = 0; gy < grid; gy++) {
         for (let gx = 0; gx < grid; gx++) {
           const sx = sample.px + (gx - half);
           const sy = sample.py + (gy - half);
-          let fill = '#0b0e14';
+          let fill = emptyFill;
           if (sx >= 0 && sy >= 0 && sx < this._width && sy < this._height) {
             const idx = (sy * this._width + sx) * 4;
             fill = rgbToHex(data[idx], data[idx + 1], data[idx + 2]);
@@ -396,12 +400,12 @@ export class CompositionSampler {
         }
       }
     } else {
-      ctx.fillStyle = sample?.hex || '#38bdf8';
+      ctx.fillStyle = sample?.hex || '#0284c7';
       ctx.fillRect(0, 0, w, h);
     }
 
     // Subtle grid lines
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.strokeStyle = gridStroke;
     ctx.lineWidth = 0.75;
     for (let i = 1; i < grid; i++) {
       const pos = Math.round(i * cell) + 0.5;

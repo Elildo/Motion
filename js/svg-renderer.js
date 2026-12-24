@@ -450,16 +450,19 @@ export class SVGRenderer {
             : `solid|${width}|${height}|${bg.color}|${bgOpacity}`;
 
     if (bg.mode === 'transparent') {
-      this._ensureDef('mvs-checker', 'checker32', () => {
+      const isDark = typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark';
+      const cA = isDark ? '#1a1f29' : '#e9edf2';
+      const cB = isDark ? '#232a37' : '#f8fafc';
+      this._ensureDef('mvs-checker', `checker32:${isDark ? 'dark' : 'light'}`, () => {
         const pat = this._createSvgEl('pattern', {
           id: 'mvs-checker',
           width: '32',
           height: '32',
           patternUnits: 'userSpaceOnUse',
         });
-        pat.appendChild(this._createSvgEl('rect', { width: '32', height: '32', fill: '#181c24' }));
-        pat.appendChild(this._createSvgEl('rect', { x: '0', y: '0', width: '16', height: '16', fill: '#202631' }));
-        pat.appendChild(this._createSvgEl('rect', { x: '16', y: '16', width: '16', height: '16', fill: '#202631' }));
+        pat.appendChild(this._createSvgEl('rect', { width: '32', height: '32', fill: cA }));
+        pat.appendChild(this._createSvgEl('rect', { x: '0', y: '0', width: '16', height: '16', fill: cB }));
+        pat.appendChild(this._createSvgEl('rect', { x: '16', y: '16', width: '16', height: '16', fill: cB }));
         return pat;
       });
     } else if (bg.mode === 'gradient') {
