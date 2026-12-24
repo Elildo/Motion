@@ -221,7 +221,6 @@ export class MobileInterface {
 
     this.btnUndo = document.getElementById('btn-undo');
     this.btnRedo = document.getElementById('btn-redo');
-    this.btnThemeToggle = document.getElementById('btn-theme-toggle');
     this.btnPlayPause = document.getElementById('btn-play-pause');
     this.btnKfPrev = document.getElementById('btn-kf-prev');
     this.btnKfNext = document.getElementById('btn-kf-next');
@@ -558,38 +557,6 @@ export class MobileInterface {
     }
   }
 
-  getTheme() {
-    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  }
-
-  _syncThemeToggleAria() {
-    const theme = this.getTheme();
-    if (this.btnThemeToggle) {
-      const label = theme === 'dark' ? 'Alternar para tema claro (Creme)' : 'Alternar para tema escuro (Creme)';
-      this.btnThemeToggle.setAttribute('title', label);
-      this.btnThemeToggle.setAttribute('aria-label', label);
-      this.btnThemeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
-    }
-    document.querySelectorAll('[data-set-theme]').forEach((btn) => {
-      btn.classList.toggle('active', btn.getAttribute('data-set-theme') === theme);
-    });
-  }
-
-  setTheme(nextTheme) {
-    const theme = nextTheme === 'dark' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', theme);
-    const meta = document.getElementById('meta-theme-color');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#221f1b' : '#faf7f0');
-    try {
-      localStorage.setItem('mvs-theme', theme);
-    } catch {
-      // ignore storage quota/privacy mode errors
-    }
-    this._syncThemeToggleAria();
-    this.timeline?.invalidateRuler();
-    this.showToast(theme === 'dark' ? 'Tema escuro ativado' : 'Tema claro ativado');
-  }
-
   _bindTopBar() {
     this.inputProjectName?.addEventListener('change', () => {
       const val = this.inputProjectName.value.trim();
@@ -601,11 +568,6 @@ export class MobileInterface {
     this.btnRedo?.addEventListener('click', () => {
       if (this.pm.redo()) this.showToast('Refeito');
     });
-    this.btnThemeToggle?.addEventListener('click', () => {
-      const next = this.getTheme() === 'dark' ? 'light' : 'dark';
-      this.setTheme(next);
-    });
-    this._syncThemeToggleAria();
     document.getElementById('btn-save')?.addEventListener('click', async () => {
       try {
         await this.pm.saveNow();
@@ -3663,11 +3625,11 @@ export class MobileInterface {
   _buildColorPreviewCss(p, target) {
     if (target === 'stroke') {
       return !p.stroke || p.stroke === 'none'
-        ? 'repeating-conic-gradient(var(--checker-a) 0% 25%, var(--checker-b) 0% 50%) 50% / 14px 14px'
+        ? 'repeating-conic-gradient(#1b202b 0% 25%, #2a3140 0% 50%) 50% / 14px 14px'
         : p.stroke;
     }
     if (p.fillMode === 'none') {
-      return 'repeating-conic-gradient(var(--checker-a) 0% 25%, var(--checker-b) 0% 50%) 50% / 14px 14px';
+      return 'repeating-conic-gradient(#1b202b 0% 25%, #2a3140 0% 50%) 50% / 14px 14px';
     }
     if (p.fillMode === 'gradient') {
       const stops = Array.isArray(p.gradientStops) && p.gradientStops.length >= 2
@@ -4791,10 +4753,10 @@ export class MobileInterface {
       : (evalP.fill || '#38bdf8');
     const stroke = evalP.stroke && evalP.stroke !== 'none' && (evalP.strokeWidth || 0) > 0
       ? evalP.stroke
-      : (fill === 'none' ? 'var(--text-muted)' : 'none');
+      : (fill === 'none' ? '#94a3b8' : 'none');
 
     if (layer.type === 'group') {
-      return `<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="var(--accent-kf)" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 5.5h5l1.5 2h8.5v8.5h-15z"/></svg>`;
+      return `<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 5.5h5l1.5 2h8.5v8.5h-15z"/></svg>`;
     }
     if (layer.type === 'circle') {
       return `<svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="6.5" fill="${this._esc(fill)}" stroke="${this._esc(stroke)}" stroke-width="1.5"/></svg>`;
@@ -4809,13 +4771,13 @@ export class MobileInterface {
       return `<svg viewBox="0 0 20 20" width="16" height="16"><polygon points="10,3 17,16 3,16" fill="${this._esc(fill)}" stroke="${this._esc(stroke)}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
     }
     if (layer.type === 'line') {
-      return `<svg viewBox="0 0 20 20" width="16" height="16"><line x1="3.5" y1="16.5" x2="16.5" y2="3.5" stroke="${this._esc(stroke !== 'none' ? stroke : 'var(--text-primary)')}" stroke-width="2" stroke-linecap="round"/></svg>`;
+      return `<svg viewBox="0 0 20 20" width="16" height="16"><line x1="3.5" y1="16.5" x2="16.5" y2="3.5" stroke="${this._esc(stroke !== 'none' ? stroke : '#f8fafc')}" stroke-width="2" stroke-linecap="round"/></svg>`;
     }
     if (layer.type === 'path' || layer.type === 'polyline') {
       return `<svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M3 14 C6.5 4, 13.5 16, 17 6" stroke="${this._esc(stroke !== 'none' ? stroke : fill)}" stroke-width="2" stroke-linecap="round"/></svg>`;
     }
     if (layer.type === 'text') {
-      return `<svg viewBox="0 0 20 20" width="16" height="16"><text x="10" y="15" text-anchor="middle" font-size="13" font-weight="700" fill="${this._esc(fill !== 'none' ? fill : 'var(--text-primary)')}">T</text></svg>`;
+      return `<svg viewBox="0 0 20 20" width="16" height="16"><text x="10" y="15" text-anchor="middle" font-size="13" font-weight="700" fill="${this._esc(fill !== 'none' ? fill : '#f8fafc')}">T</text></svg>`;
     }
     return `<svg viewBox="0 0 20 20" width="16" height="16"><rect x="4" y="4" width="12" height="12" fill="${this._esc(fill)}"/></svg>`;
   }
@@ -5309,13 +5271,6 @@ export class MobileInterface {
         <div class="panel-section-header">
           <span class="panel-section-title">Preferências do Estúdio</span>
         </div>
-        <div class="field-stack" style="margin-bottom:10px;">
-          <span class="field-label">Tema da Interface</span>
-          <div class="mvs-theme-segmented" role="group" aria-label="Tema da Interface">
-            <button type="button" class="mvs-theme-opt ${this.getTheme() === 'light' ? 'active' : ''}" data-set-theme="light">Claro · Creme</button>
-            <button type="button" class="mvs-theme-opt ${this.getTheme() === 'dark' ? 'active' : ''}" data-set-theme="dark">Escuro · Creme</button>
-          </div>
-        </div>
         <div style="display:flex; flex-direction:column; gap:8px;">
           <label style="display:flex; align-items:center; gap:8px; font-size:12px;">
             <input type="checkbox" id="pref-autokey" ${this.pm.autoKey ? 'checked' : ''} /> Criar keyframe automaticamente ao editar
@@ -5557,14 +5512,6 @@ export class MobileInterface {
     });
 
     // Studio preferences
-    container.querySelectorAll('[data-set-theme]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetTheme = btn.getAttribute('data-set-theme');
-        if (targetTheme && targetTheme !== this.getTheme()) {
-          this.setTheme(targetTheme);
-        }
-      });
-    });
     container.querySelector('#pref-autokey')?.addEventListener('change', (e) => {
       this.pm.autoKey = e.target.checked;
       this.timeline.render();

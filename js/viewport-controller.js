@@ -716,8 +716,8 @@ export class ViewportController {
     rect.setAttribute('y', top.toFixed(1));
     rect.setAttribute('width', w.toFixed(1));
     rect.setAttribute('height', h.toFixed(1));
-    rect.setAttribute('fill', 'var(--accent-vector-dim)');
-    rect.setAttribute('stroke', 'var(--accent-vector)');
+    rect.setAttribute('fill', 'rgba(56, 189, 248, 0.14)');
+    rect.setAttribute('stroke', '#38bdf8');
     rect.setAttribute('stroke-width', '1.5');
     rect.setAttribute('stroke-dasharray', '6 4');
     this._overlaySvg.appendChild(rect);
@@ -731,8 +731,8 @@ export class ViewportController {
       this._overlaySvg.innerHTML = '';
       pathEl = document.createElementNS(SVG_NS, 'path');
       pathEl.setAttribute('data-lasso-preview', '1');
-      pathEl.setAttribute('fill', 'var(--accent-kf-dim)');
-      pathEl.setAttribute('stroke', 'var(--accent-kf)');
+      pathEl.setAttribute('fill', 'rgba(245, 158, 11, 0.14)');
+      pathEl.setAttribute('stroke', '#f59e0b');
       pathEl.setAttribute('stroke-width', '1.75');
       pathEl.setAttribute('stroke-dasharray', '5 4');
       pathEl.setAttribute('stroke-linejoin', 'round');
