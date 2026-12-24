@@ -95,6 +95,24 @@
 }
 
 @media (max-width: 420px) {
+  .mvs-topbar {
+    gap: 4px;
+    padding: env(safe-area-inset-top, 0px) 6px 0;
+  }
+
+  .mvs-topbar-actions {
+    gap: 1px;
+  }
+
+  .mvs-icon-btn {
+    min-width: 34px;
+    min-height: 36px;
+  }
+
+  .mvs-theme-toggle {
+    margin: 0 1px;
+  }
+
   .mvs-transport {
     padding: 4px 6px;
     gap: 4px;
@@ -107,12 +125,14 @@
 
   .mvs-project-title {
     font-size: 13px;
-    max-width: 130px;
+    max-width: 112px;
+    padding: 4px 5px;
   }
 
   .mvs-top-primary-btn {
     padding: 0 9px;
     font-size: 11px;
+    height: 34px;
   }
 
   .mvs-stage-meta {

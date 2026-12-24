@@ -582,13 +582,26 @@ export class TimelineManager {
     this._lanesList.appendChild(lanesFrag);
   }
 
+  invalidateRuler() {
+    this._lastRulerSig = '';
+    this.render();
+  }
+
   _drawRuler(trackWidth, totalFrames) {
     const canvas = this._rulerCanvas;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const cfg = this.pm.config;
-    const sig = `${trackWidth}|${totalFrames}|${cfg.startFrame}|${cfg.endFrame}|${cfg.fps}|${this.pxPerFrame}|${this.timeUnit}|${dpr}`;
+    const theme = document.documentElement.getAttribute('data-theme') || 'light';
+    const sig = `${theme}|${trackWidth}|${totalFrames}|${cfg.startFrame}|${cfg.endFrame}|${cfg.fps}|${this.pxPerFrame}|${this.timeUnit}|${dpr}`;
     if (this._lastRulerSig === sig) return;
     this._lastRulerSig = sig;
+
+    const cs = getComputedStyle(document.documentElement);
+    const rulerRange = cs.getPropertyValue('--ruler-range').trim() || 'rgba(91, 176, 224, 0.16)';
+    const rulerEnd = cs.getPropertyValue('--ruler-end').trim() || 'rgba(46, 132, 184, 0.55)';
+    const rulerMajor = cs.getPropertyValue('--ruler-major').trim() || 'rgba(92, 83, 71, 0.38)';
+    const rulerMinor = cs.getPropertyValue('--ruler-minor').trim() || 'rgba(92, 83, 71, 0.16)';
+    const rulerText = cs.getPropertyValue('--ruler-text').trim() || '#6e6354';
 
     const height = 34;
     canvas.width = trackWidth * dpr;
@@ -601,11 +614,11 @@ export class TimelineManager {
     ctx.clearRect(0, 0, trackWidth, height);
 
     const endX = this._frameToX(cfg.endFrame);
-    ctx.fillStyle = 'rgba(245, 158, 11, 0.08)';
+    ctx.fillStyle = rulerRange;
     ctx.fillRect(0, 0, endX, height);
 
     // End frame marker
-    ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
+    ctx.strokeStyle = rulerEnd;
     ctx.beginPath();
     ctx.moveTo(endX, 0);
     ctx.lineTo(endX, height);
@@ -617,25 +630,26 @@ export class TimelineManager {
     const majorStep = stepCandidates.find((s) => s * this.pxPerFrame >= minLabelPx) || 300;
     const minorStep = Math.max(1, Math.floor(majorStep / 5));
 
-    ctx.font = '500 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = '500 10px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.textBaseline = 'top';
 
     for (let f = cfg.startFrame; f <= cfg.startFrame + totalFrames; f += minorStep) {
       const x = Math.round(this._frameToX(f)) + 0.5;
       const isMajor = (f - cfg.startFrame) % majorStep === 0;
-      ctx.strokeStyle = isMajor ? 'rgba(226, 232, 240, 0.35)' : 'rgba(148, 163, 184, 0.16)';
+      ctx.strokeStyle = isMajor ? rulerMajor : rulerMinor;
       ctx.beginPath();
       ctx.moveTo(x, isMajor ? 14 : 24);
       ctx.lineTo(x, height);
       ctx.stroke();
 
       if (isMajor) {
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = rulerText;
         const label =
           this.timeUnit === 'frames'
             ? `${f}`
             : `${(f / cfg.fps).toFixed(2)}s`;
-        ctx.fillText(label, x + 4, 4);
+        const textX = x < 4 ? x + 7 : x + 4;
+        ctx.fillText(label, textX, 4);
       }
     }
   }
